@@ -1,0 +1,19 @@
+import matplotlib.pyplot as plt
+
+# Simple sensitivity bar chart
+params = ['β', 'v', 'σ', 'ρ', 'τ', 'γ', 'ω']
+values = [1.00, 0.42, 0.67, -0.24, -0.18, -0.15, 0.12]
+colors = ['blue', 'blue', 'blue', 'red', 'red', 'red', 'blue']
+
+plt.figure(figsize=(10, 6))
+bars = plt.bar(params, values, color=colors, edgecolor='black')
+plt.axhline(y=0, color='black', linewidth=0.5)
+plt.xlabel('Parameter')
+plt.ylabel('Sensitivity Index')
+plt.title('Sensitivity of R₀ to Parameters')
+for bar, val in zip(bars, values):
+    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.02, 
+             f'{val:.2f}', ha='center')
+plt.grid(True, alpha=0.3)
+plt.savefig('simple_sensitivity.png', dpi=300, bbox_inches='tight')
+plt.show()
